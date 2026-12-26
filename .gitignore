@@ -1,0 +1,11 @@
+_build/
+target/
+.mooncakes/
+.moonagent/
+.env
+.env.*
+.DS_Store
+*.log
+.idea/
+.vscode/
+local/
