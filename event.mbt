@@ -24,9 +24,19 @@ pub(all) struct Event {
 pub(all) enum Invalid {
   BadId
   MissingPlayer
+  MalformedPlayer
   BadTime
   BadRevision
   NegativeScore
+}
+
+///|
+fn valid_alias(name : String) -> Bool {
+  name.length() > 0 &&
+  name.trim().length() == name.length() &&
+  !name.contains_char('\r') &&
+  !name.contains_char('\n') &&
+  !name.contains_char('\t')
 }
 
 ///|
@@ -37,6 +47,9 @@ pub fn Event::validate(self : Event) -> Invalid? {
   }
   if self.player.length() == 0 {
     return Some(MissingPlayer)
+  }
+  if !valid_alias(self.player) {
+    return Some(MalformedPlayer)
   }
   if self.at < 0 {
     return Some(BadTime)

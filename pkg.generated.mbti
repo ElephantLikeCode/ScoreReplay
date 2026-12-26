@@ -72,6 +72,7 @@ pub(all) struct InputError {
 pub(all) enum Invalid {
   BadId
   MissingPlayer
+  MalformedPlayer
   BadTime
   BadRevision
   NegativeScore

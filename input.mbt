@@ -26,9 +26,7 @@ pub fn parse_tsv(text : String) -> Result[Array[Event], InputError] {
       return Err({ line, column: 1, })
     }
     let player = fields[1].to_owned()
-    if player.length() == 0 ||
-      player.trim().length() != player.length() ||
-      player.contains_char('\r') {
+    if !valid_alias(player) {
       return Err({ line, column: 2, })
     }
     guard decimal(fields[2].to_owned(), 2147483647) is Some(at) else {
