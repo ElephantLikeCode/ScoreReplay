@@ -1,0 +1,5 @@
+import {
+  "ElephantLikeCode/score_replay" @replay,
+}
+
+pkgtype(kind: "executable")
