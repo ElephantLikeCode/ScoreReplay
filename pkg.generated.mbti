@@ -6,6 +6,8 @@ import {
 }
 
 // Values
+pub fn audit_tsv(String, before~ : Int32) -> Result[Audit, AuditError]
+
 pub fn parse_points(String) -> Int32?
 
 pub fn parse_tsv(String) -> Result[Array[Event], InputError]
@@ -15,6 +17,26 @@ pub fn reconcile(Array[Event]) -> Result[History, HistoryError]
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Audit {
+  rows : Int32
+  repeated : Int32
+  superseded : Int32
+  submissions : Int32
+  late : Int32
+  pending : Int32
+  failed : Int32
+  zero : Int32
+  eligible : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum AuditError {
+  InvalidDeadline
+  BadInput(InputError)
+  BadHistory(HistoryError)
+}
+
 #derive(Eq, @debug.Debug)
 pub(all) struct Event {
   id : Int32
