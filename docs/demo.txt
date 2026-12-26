@@ -1,0 +1,4 @@
+initial   rows=9 repeated=1 superseded=0 submissions=8
+  eligible=4 pending=1 zero=1 failed=1 late=1
+rejudged   rows=10 repeated=1 superseded=1 submissions=8
+  eligible=5 pending=0 zero=1 failed=1 late=1

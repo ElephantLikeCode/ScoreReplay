@@ -1,0 +1,36 @@
+name: Verify replay inputs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the stable MoonBit toolchain
+        uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+      - name: Verify public interface and formatting
+        run: |
+          moon version --all
+          moon fmt
+          moon check --deny-warn
+          moon info
+          git diff --exit-code
+      - name: Test the WebAssembly and JavaScript targets
+        run: |
+          moon build --target wasm-gc
+          moon test --target wasm-gc
+          moon test --target js --release
+      - name: Compare the demo to the reviewed counts
+        run: |
+          moon run cmd/demo > "$RUNNER_TEMP/audit.txt"
+          diff -u docs/demo.txt "$RUNNER_TEMP/audit.txt"
