@@ -23,6 +23,7 @@ pub(all) struct Event {
   revision : Int32
   verdict : Verdict
 }
+pub fn Event::classify(Self, before~ : Int32) -> Reason
 pub fn Event::validate(Self) -> Invalid?
 
 #derive(Eq, @debug.Debug)
@@ -52,6 +53,16 @@ pub(all) enum Invalid {
   BadTime
   BadRevision
   NegativeScore
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Reason {
+  InvalidEvent(Invalid)
+  OutsideWindow
+  Awaiting
+  Unscored
+  Zero
+  Candidate(Int32)
 }
 
 #derive(Eq, @debug.Debug)
