@@ -1,0 +1,42 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/score_replay"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn parse_points(String) -> Int32?
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Event {
+  id : Int32
+  player : String
+  at : Int32
+  revision : Int32
+  verdict : Verdict
+}
+pub fn Event::validate(Self) -> Invalid?
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Invalid {
+  BadId
+  MissingPlayer
+  BadTime
+  BadRevision
+  NegativeScore
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Verdict {
+  Pending
+  Failed
+  Scored(Int32)
+}
+
+// Type aliases
+
+// Traits
