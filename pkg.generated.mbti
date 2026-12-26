@@ -10,6 +10,8 @@ pub fn parse_points(String) -> Int32?
 
 pub fn parse_tsv(String) -> Result[Array[Event], InputError]
 
+pub fn reconcile(Array[Event]) -> Result[History, HistoryError]
+
 // Errors
 
 // Types and methods
@@ -22,6 +24,20 @@ pub(all) struct Event {
   verdict : Verdict
 }
 pub fn Event::validate(Self) -> Invalid?
+
+#derive(Eq, @debug.Debug)
+pub(all) struct History {
+  current : Array[Event]
+  duplicates : Int32
+  superseded : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum HistoryError {
+  BadEvent(Int32, Invalid)
+  IdentityChanged(Int32)
+  ConflictingRevision(Int32, Int32)
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) struct InputError {
